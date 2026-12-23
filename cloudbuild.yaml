@@ -1,0 +1,46 @@
+substitutions:
+  _REGION: us-central1
+  _REPOSITORY: hr-policy-rag
+  _SERVICE_NAME: hr-policy-assistant
+  _IMAGE_TAG: latest
+
+steps:
+  # 1. Build multi-stage container image (React SPA + uv FastAPI backend)
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - build
+      - -t
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPOSITORY}/${_SERVICE_NAME}:${_IMAGE_TAG}"
+      - -t
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPOSITORY}/${_SERVICE_NAME}:${SHORT_SHA}"
+      - .
+
+  # 2. Push image to Artifact Registry
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - push
+      - "--all-tags"
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPOSITORY}/${_SERVICE_NAME}"
+
+  # 3. Deploy to Cloud Run with Secret Manager bindings and least-privilege SA
+  - name: "gcr.io/google.com/cloudsdktool/cloud-sdk"
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - "${_SERVICE_NAME}"
+      - "--image=${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPOSITORY}/${_SERVICE_NAME}:${_IMAGE_TAG}"
+      - "--region=${_REGION}"
+      - "--platform=managed"
+      - "--port=8080"
+      - "--memory=2Gi"
+      - "--cpu=2"
+      - "--min-instances=0"
+      - "--max-instances=5"
+      - "--allow-unauthenticated"
+      - "--service-account=hr-rag-runner@${PROJECT_ID}.iam.gserviceaccount.com"
+      - "--set-env-vars=APP_ENV=production,AUTH_DEV_BYPASS=false,GCP_PROJECT_ID=${PROJECT_ID},GCP_LOCATION=${_REGION},GCP_SECRET_MANAGER_ENABLED=true,MODEL_ARMOR_ENABLED=true"
+      - "--set-secrets=GEMINI_API_KEY=gemini-api-key:latest,SESSION_SECRET_KEY=hr-rag-session-secret:latest,GOOGLE_OAUTH_CLIENT_ID=google-oauth-client-id:latest,GOOGLE_OAUTH_CLIENT_SECRET=google-oauth-client-secret:latest,JINA_API_KEY=jina-api-key:latest,QDRANT_API_KEY=qdrant-api-key:latest"
+
+images:
+  - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPOSITORY}/${_SERVICE_NAME}:${_IMAGE_TAG}"
