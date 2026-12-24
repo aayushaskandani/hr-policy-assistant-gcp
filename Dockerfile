@@ -26,6 +26,8 @@ RUN uv sync --frozen --no-dev --no-editable
 FROM python:3.11-slim-bookworm AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
+    MALLOC_ARENA_MAX=2 \
+    LITELLM_LOCAL_MODEL_COST_MAP=True \
     PATH="/app/.venv/bin:$PATH" \
     PORT=8080 \
     HOST=0.0.0.0 \

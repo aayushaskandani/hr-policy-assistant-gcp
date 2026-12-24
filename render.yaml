@@ -8,6 +8,10 @@ services:
     envVars:
       - key: PORT
         value: "8080"
+      - key: LITELLM_LOCAL_MODEL_COST_MAP
+        value: "True"
+      - key: MALLOC_ARENA_MAX
+        value: "2"
       - key: APP_ENV
         value: staging
       - key: AUTH_DEV_BYPASS
