@@ -1,5 +1,5 @@
 param(
-    [string]$ProjectId = "hr-policy-rag-prod",
+    [Parameter(Mandatory = $true)][string]$ProjectId,
     [string]$Region = "us-central1",
     [string]$ServiceName = "hr-policy-assistant",
     [string]$Repository = "hr-policy-rag",

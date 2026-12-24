@@ -55,7 +55,7 @@ class Settings(BaseSettings):
     jina_rerank_model: str = "jina-reranker-v2-base-multilingual"
     retrieval_top_k: int = 20
     rerank_top_k: int = 5
-    min_relevance_score: float = 0.18
+    min_relevance_score: float = 0.12
 
     gemini_api_key: str = ""
     primary_llm_model: str = "gemini/gemini-3.6-flash"

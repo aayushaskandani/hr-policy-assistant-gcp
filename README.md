@@ -1,8 +1,10 @@
 # Enterprise HR Policy RAG Assistant (GCP)
 
-Production-grade HR Policy Assistant delivering **accurate, source-cited answers** across company policy documents (**PDF, DOCX, PPTX, MD, TXT**). Combines **hybrid dense + sparse BM25 retrieval in Qdrant**, **Jina cross-encoder reranking**, **Google Cloud Model Armor guardrails**, **semantic caching**, **LiteLLM high-availability routing**, **LangSmith-ready evaluation**, **Google OAuth 2.0 + Secret Manager**, and **serverless Google Cloud Run** deployment managed with **`uv`**.
+**Live Demo:** https://hr-policy-assistant-j5vp.onrender.com *(first request after idle may take ~45–60s to wake on Render's free tier)*
 
-> Runs **locally out of the box with zero external API keys** (embedded Qdrant + BM25 hybrid retrieval + local Model Armor fallback + grounded extractive synthesis fallback), and seamlessly upgrades to **Gemini / Vertex AI, Jina Reranker, Qdrant Cloud, GCP Model Armor, and LangSmith** simply by setting `.env` variables.
+Production-grade HR Policy Assistant delivering **accurate, source-cited answers** across company policy documents (**PDF, DOCX, PPTX, MD, TXT**). Combines **hybrid dense + sparse BM25 (`Modifier.IDF`) retrieval in Qdrant**, **Jina cross-encoder reranking**, **Google Cloud Model Armor guardrails** (with local fallback), **semantic caching**, **LiteLLM high-availability routing**, **LangSmith tracing**, **Google OAuth 2.0 + Secret Manager**, and **serverless container deployment** managed with **`uv`**.
+
+> **Live demo vs. GCP production mode:** The public demo runs on **Render Free** (`512 MB` RAM, embedded Qdrant, `gemini-embedding-001`, Jina Reranker v2, `gemini-3.5-flash-lite`, LangSmith tracing, local prompt-injection/PII guardrails, and demo access without OAuth). Full **Google Cloud Run**, **Secret Manager**, **Google OAuth 2.0**, **Qdrant Cloud**, **Terraform**, and **Model Armor** configs are included and swap in via environment variables.
 
 ## Architecture
 
