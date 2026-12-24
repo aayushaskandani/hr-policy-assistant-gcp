@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: hr-policy-assistant
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: APP_ENV
+        value: staging
+      - key: AUTH_DEV_BYPASS
+        value: "true"
+      - key: SESSION_SECRET_KEY
+        generateValue: true
+      - key: PRIMARY_LLM_MODEL
+        value: gemini/gemini-3.5-flash-lite
+      - key: SECONDARY_LLM_MODEL
+        value: gemini/gemini-3.6-flash
+      - key: LANGCHAIN_TRACING_V2
+        value: "true"
+      - key: LANGCHAIN_PROJECT
+        value: hr-policy-rag
+      - key: LANGSMITH_ENDPOINT
+        value: https://aws.api.smith.langchain.com
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: JINA_API_KEY
+        sync: false
+      - key: LANGCHAIN_API_KEY
+        sync: false
