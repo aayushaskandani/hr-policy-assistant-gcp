@@ -31,7 +31,9 @@ flowchart LR
 ├── pyproject.toml                 # uv-managed backend dependencies
 ├── Dockerfile                     # Multi-stage non-root build (React + uv FastAPI)
 ├── docker-compose.yml             # Local app + Qdrant server stack
+├── render.yaml                    # Free-tier Render Blueprint (live demo)
 ├── cloudbuild.yaml                # Cloud Build → Artifact Registry → Cloud Run
+├── .github/workflows/ci.yml       # CI: ruff, pytest, React build, Docker build
 ├── deploy/
 │   ├── deploy_cloud_run.ps1       # PowerShell Cloud Run deploy script
 │   ├── deploy_cloud_run.sh        # Bash Cloud Run deploy script
@@ -114,9 +116,9 @@ Open **http://localhost:8000** (and Qdrant dashboard at **http://localhost:6333/
 | **Qdrant Cloud / Server** | `QDRANT_URL=https://...`, `QDRANT_API_KEY=...` |
 | **Google Model Armor** | `MODEL_ARMOR_ENABLED=true`, `GCP_PROJECT_ID=...`, `MODEL_ARMOR_TEMPLATE_ID=...` |
 | **Google OAuth 2.0** | `AUTH_DEV_BYPASS=false`, `GOOGLE_OAUTH_CLIENT_ID=...`, `GOOGLE_OAUTH_CLIENT_SECRET=...`, `GOOGLE_OAUTH_REDIRECT_URI=https://<url>/api/auth/callback` |
-| **LangSmith Tracing** | `LANGCHAIN_TRACING_V2=true`, `LANGCHAIN_API_KEY=...`, `LANGCHAIN_PROJECT=hr-policy-rag` |
+| **LangSmith Tracing** | `LANGCHAIN_TRACING_V2=true`, `LANGCHAIN_API_KEY=...`, `LANGCHAIN_PROJECT=hr-policy-rag`, optional `LANGSMITH_ENDPOINT=https://aws.api.smith.langchain.com` |
 
-## Deploying to Google Cloud Run
+## Deploying to Google Cloud Run (Optional)
 
 1. Install the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install) and authenticate (`gcloud auth login`).
 2. Provision IAM service account, Secret Manager secrets, Artifact Registry, and optional GCS bucket (see `deploy/main.tf`).
